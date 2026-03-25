@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🎁 Surprise</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: black;
+      color: white;
+      padding: 20px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin-top: 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background: #ff4d6d;
+      color: white;
+    }
+
+    input {
+      padding: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>👀 So you're here...</h1>
+  <p>I didn’t think you’d actually open this 😭</p>
+  <button onclick="nextPage(2)">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2>Wait… before we continue 👀</h2>
+  <p>Answer this:</p>
+  <p>Who is the best person ever?</p>
+  <input id="answer1" placeholder="Type your answer">
+  <br>
+  <button onclick="checkAnswer()">Submit</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2>😂 Okay fine… you passed</h2>
+  <p>Next question:</p>
+  <p>Are you getting old?</p>
+  <button onclick="nextPage(4)">Yes 😔</button>
+  <button onclick="nextPage(4)">Also Yes 😂</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>🎉 HAPPY BIRTHDAY [Friend Name] 🎉</h1>
+  <p>You really went through all that just for this 😭</p>
+
+  <p>
+    You’re annoying,<br>
+    dramatic,<br>
+    but still my favorite person 💙
+  </p>
+
+  <p>Now watch this 👇</p>
+
+  <iframe width="300" height="200" src="VIDEO_LINK_HERE" 
+  frameborder="0" allowfullscreen></iframe>
+
+  <h3>🎂 Love you, idiot.</h3>
+</div>
+
+<script>
+function nextPage(pageNumber) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + pageNumber).classList.add('active');
+}
+
+function checkAnswer() {
+  let answer = document.getElementById("answer1").value.toLowerCase();
+  if (answer.includes("me")) {
+    nextPage(3);
+  } else {
+    alert("Wrong answer 😡 try again");
+  }
+}
+</script>
+
+</body>
+</html>
